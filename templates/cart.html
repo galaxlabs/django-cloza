@@ -1,0 +1,26 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h1>Your Cart</h1>
+{% if items %}
+    <table>
+        <thead><tr><th>Product</th><th>Vendor</th><th>Qty</th><th>Price</th><th>Total</th><th></th></tr></thead>
+        <tbody>
+            {% for it in items %}
+            <tr>
+                <td>{{ it.listing.product.title }}</td>
+                <td>{{ it.listing.vendor.name }}</td>
+                <td>{{ it.qty }}</td>
+                <td>{{ it.listing.price_ex_vat }}</td>
+                <td>{{ it.line_total }}</td>
+                <td><a class="btn secondary" href="{% url 'remove_from_cart' it.id %}">Remove</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p><strong>Subtotal:</strong> {{ subtotal }}</p>
+    <a class="btn" href="/checkout/">Checkout (demo)</a>
+{% else %}
+    <p>Cart is empty.</p>
+{% endif %}
+{% endblock %}

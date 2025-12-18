@@ -1,0 +1,21 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h1>Order Placed ✅</h1>
+<p>Order #{{ order.id }} has been created and paid (demo).</p>
+<h3>Vendor Splits</h3>
+<table>
+    <thead><tr><th>Vendor</th><th>Amount (ex VAT)</th><th>Commission</th><th>Net Due</th></tr></thead>
+    <tbody>
+    {% for vo in vendor_orders %}
+        <tr>
+            <td>{{ vo.vendor.name }}</td>
+            <td>{{ vo.amount_net }}</td>
+            <td>{{ vo.commission_amount }}</td>
+            <td><strong>{{ vo.net_due }}</strong></td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+<p><a class="btn" href="/">Back to products</a></p>
+{% endblock %}

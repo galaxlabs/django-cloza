@@ -1,0 +1,18 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ product.title }}</h1>
+<p class="muted">{{ product.description }}</p>
+<h3>Vendor Offers</h3>
+<div class="grid">
+    {% for o in offers %}
+    <div class="card">
+        <div><strong>Vendor:</strong> {{ o.vendor.name }}</div>
+        <div><strong>Price (ex VAT):</strong> {{ o.price_ex_vat }}</div>
+        <div><strong>MOQ:</strong> {{ o.moq }} | <strong>Lead Time:</strong> {{ o.lead_time_days }} days</div>
+        <div><strong>Stock:</strong> {{ o.stock }}</div>
+        <a class="btn" href="{% url 'add_to_cart' o.id %}">Add to Cart</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
